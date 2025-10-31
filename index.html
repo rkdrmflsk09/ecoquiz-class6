@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생태와 환경 퀴즈</title>
+<style>
+  body {
+    font-family: "Arial", sans-serif;
+    background-color: #e8f5e9;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: #2e7d32;
+  }
+  .quiz-box {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #388e3c;
+  }
+  #result {
+    font-weight: bold;
+    margin-top: 20px;
+    color: #1b5e20;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌿 재미있고 신비로운 생태와 환경 퀴즈 🌎</h1>
+<div class="quiz-box">
+  <p id="question"></p>
+  <div id="answers"></div>
+  <button id="nextBtn" style="display:none;">다음 문제</button>
+  <p id="result"></p>
+</div>
+
+<script>
+const quizData = [
+  { q: "1. 생태계란 무엇을 말할까?", a: ["생물과 환경이 서로 관계를 맺는 체계", "동물이 사는 숲", "사람이 사는 도시", "기후가 비슷한 지역"], correct: 0 },
+  { q: "2. 기후 변화의 주요 원인은?", a: ["이산화탄소 증가", "비의 양", "식물의 성장", "지진 발생"], correct: 0 },
+  { q: "3. 온실 효과를 일으키는 기체는?", a: ["산소", "이산화탄소", "질소", "헬륨"], correct: 1 },
+  { q: "4. 생물 다양성이 중요한 이유는?", a: ["지구의 생태 균형을 유지하기 때문", "보기 좋아서", "인간만 살기 편하게 하기 위해", "식물의 색이 다양해서"], correct: 0 },
+  { q: "5. 산성비의 주된 원인은?", a: ["공장과 자동차의 배기가스", "비의 양", "태양의 빛", "바람의 세기"], correct: 0 },
+  { q: "6. 멸종 위기 동물을 보호해야 하는 이유는?", a: ["생태계 균형을 지키기 위해", "귀엽기 때문에", "관광 수입을 위해", "농사에 방해돼서"], correct: 0 },
+  { q: "7. 나무를 심는 것이 좋은 이유는?", a: ["이산화탄소를 흡수하기 때문", "그림자를 만들기 때문", "색이 예뻐서", "벌레가 살기 좋아서"], correct: 0 },
+  { q: "8. 바다에 버려진 플라스틱의 문제는?", a: ["해양 생물을 해친다", "바다 색이 바뀐다", "기름이 생긴다", "파도가 커진다"], correct: 0 },
+  { q: "9. 재활용의 목적은?", a: ["자원을 아끼고 환경 오염을 줄이기 위해", "물건을 더 많이 만들기 위해", "색을 바꾸기 위해", "공장을 늘리기 위해"], correct: 0 },
+  { q: "10. 지구 온난화를 막기 위한 방법은?", a: ["에너지 절약과 나무 심기", "쓰레기 더 버리기", "자동차 많이 타기", "산림을 없애기"], correct: 0 }
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const resultEl = document.getElementById("result");
+
+function loadQuestion() {
+  const q = quizData[current];
+  questionEl.textContent = q.q;
+  answersEl.innerHTML = "";
+  resultEl.textContent = "";
+  q.a.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.onclick = () => checkAnswer(index);
+    answersEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  const q = quizData[current];
+  if (selected === q.correct) {
+    resultEl.textContent = "✅ 정답!";
+    score++;
+  } else {
+    resultEl.textContent = "❌ 오답입니다.";
+  }
+  document.querySelectorAll("#answers button").forEach(btn => btn.disabled = true);
+  nextBtn.style.display = "inline-block";
+}
+
+nextBtn.onclick = () => {
+  current++;
+  if (current < quizData.length) {
+    nextBtn.style.display = "none";
+    loadQuestion();
+  } else {
+    showFinalResult();
+  }
+};
+
+function showFinalResult() {
+  questionEl.textContent = "퀴즈 완료!";
+  answersEl.innerHTML = "";
+  nextBtn.style.display = "none";
+  resultEl.textContent = `당신의 점수는 ${score} / ${quizData.length} 입니다 🌱`;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
